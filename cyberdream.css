@@ -15,7 +15,7 @@
     /* ---- terminal look ---- */
     --cd-font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Source Code Pro', monospace;
     --cd-font-ui: inherit; /* set to var(--cd-font-mono) for a fully monospace interface */
-    --cd-radius: 2px; /* corner radius of panels, inputs, buttons */
+    --cd-radius: 10px; /* corner radius of panels, inputs, buttons */
     --cd-glow: 0 0 10px color-mix(in srgb, var(--cd-accent) 40%, transparent);
     --cd-glow-text: 0 0 8px color-mix(in srgb, var(--cd-accent) 55%, transparent);
 
