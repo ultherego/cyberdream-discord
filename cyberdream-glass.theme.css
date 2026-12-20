@@ -1,0 +1,40 @@
+/**
+ * @name Cyberdream Glass
+ * @author ultherego
+ * @description Cyberdream with a translucent window frame and server rail.
+ * @version 1.0.0
+ */
+
+@import url('https://ultherego.github.io/cyberdream-discord/cyberdream.css');
+
+:root {
+    --cd-glass-opacity: 90%;
+}
+
+/* Reveal the desktop through the client background when BetterDiscord enables it. */
+html:has(> body.bd-transparency),
+body.bd-transparency,
+body.bd-transparency #app-mount :is([class^='app_'], [class*=' app_'], [class^='bg_'], [class*=' bg_']) {
+    background: transparent;
+}
+
+/* Draw the tint once, behind the title bar and server rail. */
+body.bd-transparency #app-mount {
+    background: color-mix(in srgb, var(--cd-bg-dim) var(--cd-glass-opacity), transparent);
+}
+
+body.bd-transparency #app-mount :is([class^='bar_'], [class*=' bar_']):has(> :is([class^='trailing_'], [class*=' trailing_'])),
+body.bd-transparency #app-mount nav:is([class^='guilds_'], [class*=' guilds_']),
+body.bd-transparency #app-mount nav:is([class^='guilds_'], [class*=' guilds_']) :is([class^='scroller_'], [class*=' scroller_']) {
+    background: transparent;
+}
+
+/* Keep content surfaces solid, including inline calls and floating video. */
+body.bd-transparency #app-mount :is(
+    [class^='chat_'], [class*=' chat_'],
+    [class^='sidebarList_'], [class*=' sidebarList_'],
+    [class^='callContainer_'], [class*=' callContainer_'],
+    [class^='pictureInPictureWindow_'], [class*=' pictureInPictureWindow_']
+) {
+    background-color: var(--cd-bg);
+}
